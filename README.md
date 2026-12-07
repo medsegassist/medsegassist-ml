@@ -1,4 +1,3 @@
-<img width="1210" height="261" alt="image" src="https://github.com/user-attachments/assets/78da6e26-1a07-4833-a410-3c172f42845d" />
 
 # MedSegAssist
 
