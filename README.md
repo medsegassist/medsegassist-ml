@@ -6,6 +6,8 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Models](https://img.shields.io/badge/AI%20Models-4-blue)
+![Dataset](https://img.shields.io/badge/Dataset-16%2C835-green)
 ![Status](https://img.shields.io/badge/Status-Research%20Prototype-orange)
 
 **AI Changemakers 100×100 Capstone · Team 8**
@@ -30,6 +32,181 @@
 | Ultrasound | Хэт авиан | Элэгний хоргүй болон хортой хавдар |
 
 > MedSegAssist нь эмчийг орлох бус, эмчийн ажлыг дэмжих судалгааны прототип юм.
+
+---
+
+## AI Models | Хиймэл оюуны загварууд
+
+MedSegAssist нь дөрвөн төрлийн дүрс оношилгоонд зориулсан тусдаа AI загваруудтай.
+
+Бүх эмгэг ялгах загвар нь U-Net + ResNet34 архитектурт суурилсан бөгөөд тухайн шинжилгээний онцлогт тохируулан тус тусад нь сургасан.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<h3>01. X-ray Model</h3>
+
+<img src="assets/xray.png" width="100%" alt="X-ray segmentation"/>
+
+<p><b>Рентген шинжилгээ</b></p>
+
+<p>Уушги болон цээжний хөндийн эмгэг өөрчлөлтийг ялган тэмдэглэх загвар.</p>
+
+<ul>
+<li>Өгөгдөл: 3,578 зураг</li>
+<li>Ангилал: 13 төрлийн эмгэг</li>
+<li>Архитектур: U-Net + ResNet34</li>
+<li>Эрхтэн ялгах: PSPNet (inference)</li>
+<li>Baseline Dice: 0.196</li>
+<li>Organ-guided Dice: 0.166</li>
+</ul>
+
+<a href="https://github.com/medsegassist/medsegassist-ml/releases/download/v1.0-models/unet_xray_mc_guided.pt">
+Download Model
+</a>
+
+</td>
+<td width="50%" valign="top">
+
+<h3>02. CT Model</h3>
+
+<img src="assets/ct.png" width="100%" alt="CT segmentation"/>
+
+<p><b>Компьютер томограф</b></p>
+
+<p>Эрхтний байршлын мэдээлэл ашиглан хавдрын бүсийг ялган тэмдэглэх загвар.</p>
+
+<ul>
+<li>Өгөгдөл: 5,265 зүсэлт</li>
+<li>Өвчтөн: 270</li>
+<li>Ангилал: 9 төрлийн хавдар</li>
+<li>Архитектур: U-Net + ResNet34</li>
+<li>Эрхтэн ялгах: TotalSegmentator</li>
+<li>Baseline Dice: 0.282</li>
+<li>Organ-guided Dice: 0.376</li>
+<li>Relative improvement: +33.3%</li>
+</ul>
+
+<a href="https://github.com/medsegassist/medsegassist-ml/releases/download/v1.0-models/unet_ct_mc_guided.pt">
+Download Model
+</a>
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="top">
+
+<h3>03. MRI Model</h3>
+
+<img src="assets/mri.png" width="100%" alt="MRI segmentation"/>
+
+<p><b>Соронзон резонанст томограф</b></p>
+
+<p>Тархины хаван болон хавдрын дэд бүсүүдийг ялган тэмдэглэх загвар.</p>
+
+<ul>
+<li>Өгөгдөл: 7,260 зүсэлт</li>
+<li>Өвчтөн: 484</li>
+<li>Ангилал: 3 хавдрын дэд бүс</li>
+<li>Архитектур: U-Net + ResNet34</li>
+<li>Эрхтэн ялгах: Brain threshold mask</li>
+<li>Baseline Dice: 0.580</li>
+<li>Organ-guided Dice: 0.583</li>
+</ul>
+
+<a href="https://github.com/medsegassist/medsegassist-ml/releases/download/v1.0-models/unet_mri_mc_guided.pt">
+Download Model
+</a>
+
+</td>
+<td width="50%" valign="top">
+
+<h3>04. Ultrasound Model</h3>
+
+<img src="assets/ultrasound.png" width="100%" alt="Ultrasound segmentation"/>
+
+<p><b>Хэт авиан шинжилгээ</b></p>
+
+<p>Элэгний хэт авиан зураг дээрх хоргүй болон хортой хавдрын бүсийг ялган тэмдэглэх загвар.</p>
+
+<ul>
+<li>Өгөгдөл: 732 зураг</li>
+<li>Ангилал: Хоргүй, хортой хавдар</li>
+<li>Архитектур: U-Net + ResNet34</li>
+<li>Маск: Scan-area threshold (inference)</li>
+<li>Baseline Dice: 0.431</li>
+<li>Organ-guided Dice: 0.400</li>
+</ul>
+
+<a href="https://github.com/medsegassist/medsegassist-ml/releases/download/v1.0-models/unet_us_mc_guided.pt">
+Download Model
+</a>
+
+</td>
+</tr>
+</table>
+
+> Үзүүлэлтүүд нь олон ангиллын дундаж Dice бөгөөд эмнэлзүйн оношилгооны нарийвчлал биш юм.
+
+### Multi-model Architecture
+
+```mermaid
+flowchart TD
+    A["Medical Image"] --> B{"Select Modality"}
+
+    B --> X["X-ray"]
+    B --> C["CT"]
+    B --> M["MRI"]
+    B --> U["Ultrasound"]
+
+    X --> X1["PSPNet"]
+    C --> C1["TotalSegmentator"]
+    M --> M1["Brain Mask"]
+    U --> U1["Scan-area Mask"]
+
+    X --> X2["X-ray U-Net"]
+    C --> C2["CT U-Net"]
+    M --> M2["MRI U-Net"]
+    U --> U2["Ultrasound U-Net"]
+
+    X1 --> X2
+    C1 --> C2
+    M1 --> M2
+    U1 --> U2
+
+    X2 --> R["Pathology Segmentation"]
+    C2 --> R
+    M2 --> R
+    U2 --> R
+
+    R --> V["Visualized Results"]
+    V --> D["Medical Professional Review"]
+
+    style X2 fill:#2563eb,color:#fff
+    style C2 fill:#059669,color:#fff
+    style M2 fill:#7c3aed,color:#fff
+    style U2 fill:#ea580c,color:#fff
+```
+
+### Model Summary
+
+| Model | Input | Classes | Baseline Dice | Guided Dice |
+|---|---|---:|---:|---:|
+| X-ray U-Net | 256×256×2 | 13 | **0.196** | 0.166 |
+| CT U-Net | 256×256×2 | 9 | 0.282 | **0.376** |
+| MRI U-Net | 256×256×2 | 3 | 0.580 | **0.583** |
+| Ultrasound U-Net | 256×256×2 | 2 | **0.431** | 0.400 |
+
+Ангиллын тоонд background ангиллыг оруулаагүй.
+
+Оролтын хоёр суваг:
+
+1. Шинжилгээний эх зураг
+2. Эрхтэн эсвэл анатомийн бүсийн маск
+
+Бүх загварын сургасан жинг [GitHub Releases](../../releases) хэсгээс татах боломжтой.
 
 ---
 
@@ -99,10 +276,12 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    A["Medical Image"] --> C["Combined Input"]
-    B["Organ Mask"] --> C
-    C --> D["U-Net"]
-    D --> E["Pathology Mask"]
+    A["Medical Image"] --> B["Organ Segmentation"]
+    B --> C["Organ Mask"]
+    A --> D["Combined Input"]
+    C --> D
+    D --> E["U-Net"]
+    E --> F["Pathology Mask"]
 ```
 
 | Configuration | Baseline | Organ-guided |
@@ -155,9 +334,11 @@ CT өгөгдөл нь 270 өвчтөн, MRI өгөгдөл нь 484 өвчтө�
 
 Эмгэгийн сегментацид **U-Net + ResNet34** архитектурыг ашигласан.
 
+U-Net нь зургийн тодорхой хэсгийг пиксел бүрээр ялган тэмдэглэх зориулалттай гүн сургалтын архитектур юм.
+
 ```mermaid
 flowchart LR
-    A["Input 256x256"] --> B["Encoder"]
+    A["Input 256x256"] --> B["Encoder - ResNet34"]
     B --> C["Bottleneck"]
     C --> D["Decoder"]
     D --> E["Segmentation Mask"]
@@ -171,7 +352,11 @@ flowchart LR
 | Decoder | Эмгэгийн байршил, хэлбэрийг маск болгон гаргана. |
 | Skip Connections | Зургийн нарийн мэдээллийг Decoder руу дамжуулна. |
 
+### Transfer Learning & Fine-tuning
+
 ResNet34 encoder-ийн ImageNet өгөгдөл дээр урьдчилан сургасан жинг ашиглаж, эмнэлгийн дүрс оношилгооны өгөгдөл дээр загварын бүх давхаргыг үргэлжлүүлэн сургасан.
+
+Энэ нь өмнө нь зураг таньж сурсан хиймэл оюуныг эмнэлгийн зураг боловсруулах шинэ зорилгод тохируулан мэргэшүүлж байгаа хэрэг юм.
 
 ### Training Configuration
 
@@ -181,6 +366,7 @@ ResNet34 encoder-ийн ImageNet өгөгдөл дээр урьдчилан су
 | Architecture | U-Net |
 | Encoder | ResNet34 |
 | Encoder weights | ImageNet |
+| Fine-tuning | Full fine-tuning |
 | Image size | 256 × 256 |
 | Epochs | 30 |
 | Batch size | 16 |
@@ -200,12 +386,16 @@ ResNet34 encoder-ийн ImageNet өгөгдөл дээр урьдчилан су
 
 ## Evaluation Metrics | Үнэлгээний хэмжүүр
 
+Хиймэл оюуны тэмдэглэсэн хэсгийг өгөгдөлд байгаа зөв тэмдэглэгээтэй харьцуулан үнэлсэн.
+
 | Metric | Description |
 |---|---|
 | Dice Score | AI-ийн тэмдэглэсэн хэсэг зөв тэмдэглэгээтэй хэр сайн давхцаж байгааг хэмжинэ. |
 | IoU | Давхцсан талбайг нийт хамарсан талбайтай харьцуулна. |
 | Sensitivity | Эмгэгтэй зургуудын хэдийг зөв илрүүлснийг хэмжинэ. |
 | Specificity | Эмгэггүй зургуудын хэдийг зөв таньсныг хэмжинэ. |
+
+Dice болон IoU нь 0–1 хооронд утга авна. Утга нь 1-д ойртох тусам тэмдэглэгээний давхцал сайн байна.
 
 ---
 
@@ -262,6 +452,8 @@ MRI дээр үр дүн ойролцоо байсан бол рентген б�
 
 ![Training Loss](results/charts/04_loss_curves.png)
 
+Сургалтын явцад загваруудын loss буурсан. Гэхдээ validation loss тооцоолоогүй тул зөвхөн сургалтын графикаар загварын ерөнхийлөх чадвар болон overfitting-ийг бүрэн үнэлэх боломжгүй.
+
 ### Key Findings
 
 - CT дээр Organ-guided арга хамгийн их сайжрал үзүүлсэн.
@@ -296,6 +488,12 @@ MRI дээр үр дүн ойролцоо байсан бол рентген б�
 
 ```text
 medsegassist-ml/
+├── assets/
+│   ├── xray.png
+│   ├── ct.png
+│   ├── mri.png
+│   └── ultrasound.png
+│
 ├── notebooks/
 │   ├── 01_Data_Prep_Xray_CT_MRI.ipynb
 │   ├── 02_Organ_Segmentation.ipynb
@@ -320,6 +518,8 @@ medsegassist-ml/
 └── README.md
 ```
 
+`assets/` нь дөрвөн загварын бодит үр дүнгийн зураг байрлуулах зориулалттай санал болгосон хавтас юм.
+
 ### Notebook Workflow
 
 | Notebook | Description |
@@ -334,6 +534,8 @@ medsegassist-ml/
 05, 06, 09 notebook-ийн Kaggle сургалт, туршилтын output хадгалагдсан.
 
 03 notebook-ийн зурган output-ыг файлын хэмжээг багасгах зорилгоор хассан.
+
+02 notebook нь кодын хувилбар бөгөөд Colab дээр ажиллуулахдаа үргэлжлүүлэх логик нэмж ашигласан.
 
 ---
 
@@ -354,7 +556,7 @@ medsegassist-ml/
 
 Одоогийн аппликейшний прототип нь дөрвөн Organ-guided загварыг ашиглахаар тохируулагдсан.
 
-`inference.py` нь шаардлагатай загваруудыг автоматаар татаж ашиглана.
+`inference.py` нь шаардлагатай загваруудыг автоматаар татаж ашиглана. Мөн `results/names.json` шаардлагатай.
 
 ### Research Models
 
@@ -363,6 +565,7 @@ unet_ct_mc_baseline.pt
 unet_mri_mc_baseline.pt
 unet_xray_mc_baseline.pt
 unet_us_mc_baseline.pt
+
 unet_ct_guided.pt
 unet_ct_baseline.pt
 ```
@@ -404,9 +607,15 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Notebook-уудыг Kaggle (GPU T4) эсвэл Colab дээр дарааллаар нь ажиллуулна.
+
+Kaggle/Colab-ийн нууц түлхүүрийг Secrets-ээр өгнө, кодонд бичихгүй.
+
 ---
 
 ## Python Inference
+
+`inference.py` нь эмнэлгийн зураг боловсруулах болон сургасан загвараар таамаглал хийх үндсэн модуль юм.
 
 ```python
 from inference import analyze, load_all
@@ -470,6 +679,70 @@ CT шинжилгээнд `.nii` болон `.nii.gz` формат ашигла�
 
 `organ_pct` нь эрхтний нийт эзлэхүүний хэмжилт биш.
 
+Хамгийн ихдээ 5 илрүүлэлт буцаана.
+
+Буруу зураг оруулбал Монгол мессежтэй `ValueError` үүсгэнэ.
+
+Төслийн мэдээллээр CT боловсруулалт CPU дээр ойролцоогоор 1 минут, бусад төрөл хэдхэн секунд шаардана. Боловсруулалтын хугацаа төхөөрөмжөөс хамаарна.
+
+### Model Loading Example
+
+```python
+import json
+import torch
+import numpy as np
+import segmentation_models_pytorch as smp
+
+NAMES = json.load(
+    open("results/names.json", encoding="utf-8")
+)
+
+def model(name):
+    m = smp.Unet(
+        "resnet34",
+        encoder_weights=None,
+        in_channels=2,
+        classes=len(NAMES[name]) + 1
+    )
+
+    m.load_state_dict(
+        torch.load(
+            f"models/unet_{name}_mc_guided.pt",
+            map_location="cpu"
+        )
+    )
+
+    return m.eval()
+
+
+def predict(m, image_256, organ_mask_256):
+
+    t = torch.tensor(
+        np.stack([
+            image_256 / 255,
+            organ_mask_256
+        ])[None],
+        dtype=torch.float32
+    )
+
+    with torch.no_grad():
+        p = m(t).softmax(1)[0].numpy()
+
+    return p.argmax(0), p
+```
+
+### Model Input
+
+| Input | Shape | Range |
+|---|---|---|
+| Grayscale image | 256 × 256 | 0–255 |
+| Organ mask | 256 × 256 | 0–1 |
+| Combined tensor | 1 × 2 × 256 × 256 | 0–1 |
+
+CT зургийг −200-аас 300 HU хүртэлх цонхоор боловсруулж, 0–255 утгад хувиргана.
+
+Жишээ код нь загварын жинг `models/` хавтаст байршуулсан гэж үзнэ.
+
 ---
 
 ## REST API
@@ -506,6 +779,15 @@ curl -X POST "http://localhost:8000/predict" \
   -F "kind=xray"
 ```
 
+### CT Request Example
+
+```bash
+curl -X POST "http://localhost:8000/predict" \
+  -F "file=@ct.nii.gz" \
+  -F "kind=ct" \
+  -F "organ=элэг"
+```
+
 ### Response Format
 
 ```json
@@ -515,7 +797,7 @@ curl -X POST "http://localhost:8000/predict" \
 }
 ```
 
-API нь илрүүлэлтийн мэдээлэл болон боловсруулсан зургийг буцаана.
+API нь илрүүлэлтийн мэдээлэл болон боловсруулсан зургийг Base64 PNG хэлбэрээр буцаана.
 
 Буруу эсвэл унших боломжгүй зураг оруулбал HTTP 400 болон Монгол хэл дээрх алдааны мэдээлэл буцаана.
 
@@ -533,6 +815,8 @@ Google Colab дээр өөрийн зураг ашиглан турших:
 ---
 
 ## Known Limitations
+
+MedSegAssist нь судалгаа, хөгжүүлэлтийн шатанд байгаа бөгөөд дараах хязгаарлалтуудтай.
 
 - CT-ийн элэг болон бүдүүн гэдэсний ангилал, эрхтэн сонгох дүрэмд алдаа илэрсэн.
 - CT-ийн эрхтэн сонгох дүрэмд өгөгдөл алдагдах эрсдэл байгаа эсэхийг шалгах шаардлагатай.
@@ -565,6 +849,8 @@ Google Colab дээр өөрийн зураг ашиглан турших:
 
 ## Ethics & Safety
 
+Эрүүл мэндийн салбарт хиймэл оюун ашиглахдаа өвчтөний аюулгүй байдал, мэдээллийн нууцлал болон хүний хяналтыг нэн тэргүүнд авч үзэх шаардлагатай.
+
 MedSegAssist төслийн үндсэн зарчим:
 
 - Өвчтөний мэдээллийн нууцлалыг хамгаалах.
@@ -583,10 +869,13 @@ MedSegAssist төслийн үндсэн зарчим:
 
 Бид хиймэл оюун, өгөгдлийн шинжлэх ухаан, программ хангамж болон анагаах ухааны мэдлэгийг нэгтгэн эрүүл мэндийн салбарын бодит асуудлыг шийдвэрлэх зорилготой.
 
+---
+
 ## Contact
 
 - Email: medsegassist@gmail.com
-- GitHub: [MedSegAssist](https://github.com/medsegassist)
+- GitHub Organization: [MedSegAssist](https://github.com/medsegassist)
+- Repository: [medsegassist-ml](https://github.com/medsegassist/medsegassist-ml)
 
 ---
 
@@ -596,6 +885,16 @@ MedSegAssist is a research prototype designed to support medical image analysis.
 
 ---
 
-**MedSegAssist**
+<div align="center">
 
-*Artificial Intelligence for Better Healthcare Accessibility.*
+<h2>MedSegAssist</h2>
+
+<p><b>See Clearly. Decide with Insight.</b></p>
+
+<p>Artificial Intelligence for Better Healthcare Accessibility.</p>
+
+<p>Эрүүл мэндийн тусламж үйлчилгээний хүртээмжийг хиймэл оюунаар дэмжинэ.</p>
+
+<p>AI Changemakers 100×100 Capstone · Team 8 · 2026</p>
+
+</div>
