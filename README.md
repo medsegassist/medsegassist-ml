@@ -50,6 +50,8 @@ notebooks/
   05_Pathology_Training.ipynb          өвчлөл: baseline vs organ-guided, 8 сургалт (Kaggle, T4)
   06_Test.ipynb                        тест: Dice, Sensitivity, Specificity, демо зураг (Kaggle)
   09_Test_Own_Image.ipynb              гаднаас зураг оруулж турших, my_image() (Kaggle)
+inference.py                           backend-д ашиглах: analyze(зураг, төрөл)
+demo.ipynb                             Colab дээр өөрийн зураг турших
 results/
   results_ct.csv, results_mc.csv       05-ын үр дүн
   test_summary.csv                     06-ын үр дүн
@@ -60,6 +62,26 @@ results/
 ```
 
 05, 06, 09 notebook нь Kaggle дээр ажилласан хувилбар бөгөөд output-ууд нь хадгалагдсан. 03 notebook-ийн зурган output-ыг файлын хэмжээг багасгахын тулд хассан. 02 notebook нь кодын хувилбар бөгөөд Colab дээр ажиллуулахдаа үргэлжлүүлэх логик нэмж ажиллуулсан.
+
+## Backend-д ашиглах (`inference.py`)
+
+Хэрэглэгч зөвхөн **зураг + төрөл** өгнө. Эрхтний маскийг систем өөрөө гаргана (рентген: PSPNet, CT: TotalSegmentator, MRI/хэт авиан: босго), дараа нь organ-guided загвар өвчлөлийг олно. Загварууд анх дуудахад Release-ээс `models/` руу автоматаар татагдана.
+
+```python
+from inference import analyze, load_all
+
+load_all()
+r = analyze('зураг.png', 'xray', out='result.png')
+r = analyze('ct.nii.gz', 'ct', organ='элэг', out='result.png')
+```
+
+- `out`: 09 notebook-тэй ижил үр дүнгийн зураг (PNG).
+- Буцаах утга: `[{"mn": "Хаван", "score": 0.95, "where": "Тархи, дунд хэсэг", "organ_pct": 3.2}, ...]`, хамгийн ихдээ 5 илрүүлэлт.
+- Буруу зураг (өнгөт зураг, уншигдахгүй файл, уушги/тархи/сканы талбай олдохгүй) бол `ValueError` Монгол мессежтэй шиднэ. Backend үүнийг хэрэглэгчид харуулна.
+- Төрлийг хэрэглэгч сонгоно (`xray`, `ct`, `mri`, `us`). Систем зургийн төрлийг өөрөө таньдаггүй.
+- CT нь зөвхөн `.nii` / `.nii.gz`, CPU дээр 1 минут орчим. Бусад нь хэдхэн секунд.
+
+Colab дээр турших: `demo.ipynb`.
 
 ## Загварууд (best models)
 
