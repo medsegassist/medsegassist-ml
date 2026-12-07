@@ -1,0 +1,10 @@
+*.pt
+*.pth
+*.npz
+*.nii
+*.nii.gz
+data/
+__pycache__/
+.ipynb_checkpoints/
+kaggle.json
+.env
