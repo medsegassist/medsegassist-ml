@@ -1,3 +1,4 @@
+<img width="1210" height="261" alt="image" src="https://github.com/user-attachments/assets/78da6e26-1a07-4833-a410-3c172f42845d" />
 
 # MedSegAssist
 
@@ -47,7 +48,7 @@ MedSegAssist нь дөрвөн төрлийн дүрс оношилгоонд з
 
 <h3>01. X-ray Model</h3>
 
-<img src="assets/xray.png" width="100%" alt="X-ray segmentation"/>
+<img src="xray.jpg" width="100%" alt="X-ray"/>
 
 <p><b>Рентген шинжилгээ</b></p>
 
@@ -71,7 +72,7 @@ Download Model
 
 <h3>02. CT Model</h3>
 
-<img src="assets/ct.png" width="100%" alt="CT segmentation"/>
+<img src="ct.jpg" width="100%" alt="CT"/>
 
 <p><b>Компьютер томограф</b></p>
 
@@ -100,7 +101,7 @@ Download Model
 
 <h3>03. MRI Model</h3>
 
-<img src="assets/mri.png" width="100%" alt="MRI segmentation"/>
+<img src="mri.jpg" width="100%" alt="MRI"/>
 
 <p><b>Соронзон резонанст томограф</b></p>
 
@@ -125,7 +126,7 @@ Download Model
 
 <h3>04. Ultrasound Model</h3>
 
-<img src="assets/ultrasound.png" width="100%" alt="Ultrasound segmentation"/>
+<img src="us.jpg" width="100%" alt="Ultrasound"/>
 
 <p><b>Хэт авиан шинжилгээ</b></p>
 
