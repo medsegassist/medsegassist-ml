@@ -9,6 +9,8 @@ AI Changemakers Capstone · Team 8
 
 Үүнийг зөвхөн зураг хардаг **baseline**-тай яг ижил нөхцөлд, өвчтөнөөр хуваасан тест дээр харьцуулсан.
 
+> **Апп хийх хүнд:** зөвхөн 4 `*_mc_guided.pt` загвар хэрэгтэй, [Загварууд](#загварууд) хэсгийг үзнэ үү.
+
 > Энэ бол эмчид туслах судалгааны прототип, онош тавих төхөөрөмж биш.
 
 ## Үр дүн (тест өгөгдөл)
@@ -51,6 +53,7 @@ notebooks/
   06_Test.ipynb                        тест: Dice, Sensitivity, Specificity, демо зураг (Kaggle)
   09_Test_Own_Image.ipynb              гаднаас зураг оруулж турших, my_image() (Kaggle)
 inference.py                           backend-д ашиглах: analyze(зураг, төрөл)
+app.py                                 бэлэн API: POST /predict
 demo.ipynb                             Colab дээр өөрийн зураг турших
 results/
   results_ct.csv, results_mc.csv       05-ын үр дүн
@@ -81,24 +84,38 @@ r = analyze('ct.nii.gz', 'ct', organ='элэг', out='result.png')
 - Төрлийг хэрэглэгч сонгоно (`xray`, `ct`, `mri`, `us`). Систем зургийн төрлийг өөрөө таньдаггүй.
 - CT нь зөвхөн `.nii` / `.nii.gz`, CPU дээр 1 минут орчим. Бусад нь хэдхэн секунд.
 
+Бэлэн API (`app.py`):
+
+```bash
+pip install -r requirements.txt
+uvicorn app:app --host 0.0.0.0 --port 8000
+```
+
+`POST /predict` — form-data: `file` (зураг), `kind` (`xray` / `ct` / `mri` / `us`), `organ` (зөвхөн CT, жишээ нь `элэг`). Хариу: `{"findings": [...], "image": "<base64 PNG>"}`. Буруу зураг бол 400 ба Монгол мессеж. Туршихдаа `http://localhost:8000/docs`.
+
 Colab дээр турших: `demo.ipynb`.
 
-## Загварууд (best models)
+## Загварууд
 
 Загварын жин 98 MB тус бүр тул **[Releases](../../releases)** хэсэгт байршсан.
 
-| Файл | Оролт | Ангилал | Тайлбар |
-|---|---|---|---|
-| `unet_ct_mc_guided.pt` | 2 суваг | 10 (bg + 9 хавдар) | **CT-д хамгийн сайн** |
-| `unet_mri_mc_guided.pt` | 2 суваг | 4 (bg + 3 бүс) | **MRI-д хамгийн сайн** |
-| `unet_us_mc_baseline.pt` | 1 суваг | 3 | Хэт авиан, Dice-ээр хамгийн сайн |
-| `unet_us_mc_guided.pt` | 2 суваг | 3 | Хэт авиан, худал түгшүүр бага |
-| `unet_xray_mc_baseline.pt` | 1 суваг | 14 | Рентген, Dice-ээр хамгийн сайн |
-| `unet_xray_mc_guided.pt` | 2 суваг | 14 | Рентген, худал түгшүүр бага |
-| `unet_ct_guided.pt` / `unet_ct_baseline.pt` | 2 / 1 | 1 (sigmoid) | CT, хавдар бий/үгүй |
-| `unet_ct_mc_baseline.pt`, `unet_mri_mc_baseline.pt` | 1 суваг | | Харьцуулалтын baseline |
+### ✅ Апп-д ашиглах загварууд (эдгээрийг л ашиглана)
 
-`09_Test_Own_Image.ipynb` болон апп нь `*_mc_guided.pt` 4 файл ба `results/names.json`-ийг ашигладаг.
+| Зураг | Эмгэг олох загвар (манайх) | Эрхтэн олох (автоматаар) | Юу олох вэ |
+|---|---|---|---|
+| CT | [`unet_ct_mc_guided.pt`](https://github.com/medsegassist/medsegassist-ml/releases/download/v1.0-models/unet_ct_mc_guided.pt) | TotalSegmentator | 9 төрлийн хавдар |
+| Рентген | [`unet_xray_mc_guided.pt`](https://github.com/medsegassist/medsegassist-ml/releases/download/v1.0-models/unet_xray_mc_guided.pt) | torchxrayvision PSPNet | 13 өвчин |
+| MRI | [`unet_mri_mc_guided.pt`](https://github.com/medsegassist/medsegassist-ml/releases/download/v1.0-models/unet_mri_mc_guided.pt) | босго (тархи) | хаван, идэвхгүй/идэвхтэй хавдар |
+| Хэт авиан | [`unet_us_mc_guided.pt`](https://github.com/medsegassist/medsegassist-ml/releases/download/v1.0-models/unet_us_mc_guided.pt) | босго (сканы талбай) | хоргүй/хортой хавдар |
+
+Мөн `results/names.json` хэрэгтэй. `inference.py` эдгээрийг автоматаар татаж ашиглана, гараар татах шаардлагагүй.
+
+### ❌ Апп-д хэрэггүй (зөвхөн харьцуулалт, тайланд)
+
+| Файл | Юу вэ |
+|---|---|
+| `unet_ct_mc_baseline.pt`, `unet_mri_mc_baseline.pt`, `unet_us_mc_baseline.pt`, `unet_xray_mc_baseline.pt` | Зөвхөн зураг хардаг baseline (эрхтний маскгүй) |
+| `unet_ct_guided.pt`, `unet_ct_baseline.pt` | CT хавдар бий/үгүй (нэг ангилал) туршилт |
 
 ### Ачаалах жишээ
 
